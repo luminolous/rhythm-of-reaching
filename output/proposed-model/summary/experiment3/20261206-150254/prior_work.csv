@@ -1,0 +1,6 @@
+source,paper,folds,seed,group,model,paper_r_mean,paper_r_sd,per_trial_r,residual_r_matched,n_subjects,run
+reproduced (Experiment 3b),esi_gal_sensor,loso_all,1,lag50,reegnet,0.47670275799155676,0.08070812832521307,0.49388683950014717,0.06682437127092646,12,output/proposed-model/prior/esi_gal_sensor/20261205-183720
+reproduced (Experiment 3b),esi_gal_sensor,loso_all,1,lag50,template_cue,0.6793711175060814,0.1358825521124293,0.7014449537495292,0.0,12,output/proposed-model/prior/esi_gal_sensor/20261205-183720
+reproduced (Experiment 3b),jain_kumar_2023,loso_all,1,main,cnn_lstm,0.4570014398520504,0.10646827723784025,0.4779870210684541,0.07897246543404057,12,output/proposed-model/prior/jain_kumar_2023/20261205-162337
+reproduced (Experiment 3b),jain_kumar_2023,loso_all,1,main,mlr,0.45501346628143075,0.07318729031951951,0.46512670368297865,0.058537668519159,12,output/proposed-model/prior/jain_kumar_2023/20261205-162337
+reproduced (Experiment 3b),jain_kumar_2023,loso_all,1,main,template_cue,0.6760536645054435,0.13672338153532249,0.6983809511089811,0.0,12,output/proposed-model/prior/jain_kumar_2023/20261205-162337
