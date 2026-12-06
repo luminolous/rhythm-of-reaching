@@ -9,6 +9,14 @@ a positive difference):
 - hybrid - ocular-only, per encoder and setting (does the neural branch add to the ocular proxies?);
 - pretrained - random-init control, per branches (frozen), and lejepa_guided - scratch (fine-tune);
 - each configuration - template_cue (floor) and - head floor (cue phase prior).
+External encoder group (LaBraM-Base, SSL-26, SSL-33; runs ``external_labram__*`` from ``scripts/run_labram.py``):
+- LaBraM frozen pretrained - LaBraM frozen random weights (its own random-init control);
+- LaBraM fine-tune pretrained - our scratch fine-tune (``random0``; LaBraM fine-tune random weights not run, SSL-33);
+- LaBraM - our lejepa_guided encoder, same branches and setting;
+- prefrontal occlusion drop (full - occluded; r and residual_r_matched) of the LaBraM runs (metrics.json) next to our
+  hybrid lejepa_guided / random0 runs (newest output/proposed-model/summary/occlusion/<run-id>/drops.csv), with
+  Wilcoxon p against 0 and paired LaBraM - lejepa_guided.
+Every external row carries the SSL-26 label: "pretraining includes WAY-EEG-GAL (unlabeled), as for our encoders".
 Metrics: r, r2, nrmse, residual_r_specific, residual_r_matched (design.md SSL-27: the main trial-specific metric; for
 runs scored before SSL-27 it comes from the newest scripts/rescore_matched.py table). The head floor and template_cue
 are rigid (one function of time since LED-on), so their residual_r_matched is 0 by construction. A trial-specific
@@ -16,7 +24,7 @@ difference is a finding only if significant on residual_r_matched; the summary l
 changes from residual_r_specific to residual_r_matched.
 
 Writes to a new output/proposed-model/summary/experiment1/<run-id>/: configs.csv, subjects.csv, paired.csv,
-summary.md, metrics.json.
+occlusion_prefrontal.csv, summary.md, metrics.json.
 
 Usage (from repo root):
     .venv\\Scripts\\python scripts\\summarize_experiment1.py
@@ -37,15 +45,22 @@ from eegtraj.utils.run import setup_run
 DECODER = Path("output/proposed-model/decoder")
 HEAD_FLOOR = Path("output/proposed-model/diagnostics/head-floor-rrs")
 OUT = Path("output/proposed-model/summary/experiment1")
+OCCLUSION = Path("output/proposed-model/summary/occlusion")
 METRICS = ("r", "r2", "nrmse", "residual_r_specific", "residual_r_matched")
 SAVED = METRICS[:4]
-ENCODERS = ("lejepa_guided", "lejepa_unguided", "jepa_guided", "jepa_unguided", "mae", "random0", "noenc")
+ENCODERS = ("lejepa_guided", "lejepa_unguided", "jepa_guided", "jepa_unguided", "mae", "random0", "noenc",
+            "external-labram", "external-labram-random0")
+EXTERNAL = "external-labram"
+EXTERNAL_RANDOM = "external-labram-random0"
+EXTERNAL_LABEL = "pretraining includes WAY-EEG-GAL (unlabeled), as for our encoders"  # SSL-26
+OURS = "lejepa_guided"
 
 
 def collect() -> tuple[pd.DataFrame, str | None]:
     rows = []
     table, source = matched_scores()
-    for mfile in sorted(DECODER.glob("exp1__*/*/metrics.json")):
+    occ = []
+    for mfile in sorted([*DECODER.glob("exp1__*/*/metrics.json"), *DECODER.glob("external_labram__*/*/metrics.json")]):
         run = mfile.parent
         if run.name.endswith("_smoke"):
             continue
@@ -53,7 +68,12 @@ def collect() -> tuple[pd.DataFrame, str | None]:
         _, rest = run.parent.name.split("__", 1)
         head, branches, setting, encoder = rest.split("_", 3)
         for s, sc in m["per_subject"].items():
-            rows.append({"branches": branches, "setting": setting, "encoder": encoder, "seed": m["decoder_seed"],
+            if encoder.startswith("external") and "prefrontal" in m.get("occlusion", {}).get(s, {}):
+                d = m["occlusion"][s]["prefrontal"]["drop"]
+                occ.append({"config": f"{branches}_{setting}_{encoder}", "seed": m["decoder_seed"], "subject": s,
+                            "drop_r": d["r"], "drop_residual_r_matched": d["residual_r_matched"]})
+            rows.append({"group": "external" if encoder.startswith("external") else "ours",
+                         "branches": branches, "setting": setting, "encoder": encoder, "seed": m["decoder_seed"],
                          "subject": s, "run": str(run), **{k: sc[k] for k in SAVED},
                          "residual_r_matched": subject_matched(run, s, sc, table),
                          **{f"floor_{k}": m["floor_template_cue"][s][k] for k in SAVED},
@@ -61,7 +81,36 @@ def collect() -> tuple[pd.DataFrame, str | None]:
                          "floor_residual_r_matched": 0.0, "headfloor_residual_r_matched": 0.0})
     if not rows:
         raise SystemExit(f"no finished Experiment 1 runs under {DECODER}")
-    return pd.DataFrame(rows), source
+    return pd.DataFrame(rows), source, pd.DataFrame(occ)
+
+
+def prefrontal(external: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, str | None]:
+    """Prefrontal occlusion drop per configuration (seed means per subject) vs 0, and LaBraM - lejepa_guided."""
+    runs = sorted(p for p in OCCLUSION.glob("2*") if (p / "drops.csv").exists())
+    ours = pd.DataFrame()
+    if runs:
+        t = pd.read_csv(runs[-1] / "drops.csv")
+        keep = [f"hybrid_{st}_{e}" for st in ("frozen", "finetune") for e in (OURS, "random0")]
+        ours = t[(t.group == "prefrontal") & t.config.isin(keep)][["config", "seed", "subject", "drop_r",
+                                                                  "drop_residual_r_matched"]]
+    allp = pd.concat([ours, external], ignore_index=True)
+    if not len(allp):
+        return pd.DataFrame(), pd.DataFrame(), None
+    subj = allp.groupby(["config", "subject"]).mean(numeric_only=True).drop(columns="seed")
+    zero = pd.Series(0.0, index=subj.index.get_level_values("subject").unique())
+    rows, comps = [], []
+    for cfg_name, t in subj.groupby(level="config"):
+        t = t.droplevel("config")
+        n_seeds = int(allp[allp.config == cfg_name].seed.nunique())
+        for k in ("drop_r", "drop_residual_r_matched"):
+            rows.append({"config": cfg_name, "n_seeds": n_seeds, "metric": k, **paired(t[k], zero.loc[t.index])})
+    for st in ("frozen", "finetune"):
+        a, b = f"hybrid_{st}_{EXTERNAL}", f"hybrid_{st}_{OURS}"
+        if a in subj.index.get_level_values("config") and b in subj.index.get_level_values("config"):
+            for k in ("drop_r", "drop_residual_r_matched"):
+                comps.append({"comparison": "LaBraM - lejepa_guided (prefrontal drop)", "a": a, "b": b, "metric": k,
+                              **paired(subj.loc[a][k], subj.loc[b][k])})
+    return pd.DataFrame(rows), pd.DataFrame(comps), runs[-1].as_posix() if runs else None
 
 
 def paired(a: pd.Series, b: pd.Series) -> dict:
@@ -90,7 +139,7 @@ def rrs_note() -> str:
 
 
 def main() -> None:
-    raw, matched_source = collect()
+    raw, matched_source, occ_ext = collect()
     key = ["branches", "setting", "encoder"]
     subj = raw.groupby(key + ["subject"]).mean(numeric_only=True).drop(columns="seed").reset_index()
     n_seeds = raw.groupby(key).seed.nunique().rename("n_seeds")
@@ -98,8 +147,10 @@ def main() -> None:
     cfg = subj.groupby(key)[list(METRICS) + ["floor_r", "headfloor_r"]].agg(["mean", "std"])
     cfg.columns = [f"{a}_{'sd' if b == 'std' else 'mean'}" for a, b in cfg.columns]
     cfg = cfg.join(n_seeds).join(seed_agg).reset_index()
+    cfg.insert(0, "group", np.where(cfg.encoder.str.startswith("external"), "external", "ours"))
     cfg["encoder"] = pd.Categorical(cfg.encoder, ENCODERS, ordered=True)
-    cfg = cfg.sort_values(["setting", "branches", "encoder"], ascending=[False, True, True]).reset_index(drop=True)
+    cfg = cfg.sort_values(["group", "setting", "branches", "encoder"],
+                          ascending=[False, False, True, True]).reset_index(drop=True)
 
     def scores(branches: str, setting: str, encoder: str) -> pd.DataFrame | None:
         t = subj[(subj.branches == branches) & (subj.setting == setting) & (subj.encoder == encoder)]
@@ -118,13 +169,20 @@ def main() -> None:
             for k in METRICS:
                 pairs.append({"comparison": "hybrid - ocular-only", "a": f"hybrid/{setting}/{encoder}",
                               "b": "ocular/frozen/noenc", "metric": k, **paired(cur[k], ocular[k])})
-        if setting == "frozen" and encoder not in ("random0", "noenc"):
-            ctrl = scores(branches, "frozen", "random0")
+        if setting == "frozen" and encoder not in ("random0", "noenc", EXTERNAL_RANDOM):
+            ctrl = scores(branches, "frozen", EXTERNAL_RANDOM if encoder == EXTERNAL else "random0")
             if ctrl is not None:
                 for k in METRICS:
                     pairs.append({"comparison": "pretrained - random-init (frozen)", "a": f"{branches}/frozen/{encoder}",
-                                  "b": f"{branches}/frozen/random0", "metric": k, **paired(cur[k], ctrl[k])})
-        if setting == "finetune" and encoder != "random0":
+                                  "b": f"{branches}/frozen/{EXTERNAL_RANDOM if encoder == EXTERNAL else 'random0'}",
+                                  "metric": k, **paired(cur[k], ctrl[k])})
+        if encoder == EXTERNAL:
+            mine = scores(branches, setting, OURS)
+            if mine is not None:
+                for k in METRICS:
+                    pairs.append({"comparison": "LaBraM - lejepa_guided", "a": f"{branches}/{setting}/{encoder}",
+                                  "b": f"{branches}/{setting}/{OURS}", "metric": k, **paired(cur[k], mine[k])})
+        if setting == "finetune" and encoder not in ("random0", EXTERNAL_RANDOM):
             ctrl = scores(branches, "finetune", "random0")
             if ctrl is not None:
                 for k in METRICS:
@@ -137,6 +195,7 @@ def main() -> None:
                     pairs.append({"comparison": "fine-tune - frozen", "a": f"{branches}/finetune/{encoder}",
                                   "b": f"{branches}/frozen/{encoder}", "metric": k, **paired(cur[k], froz[k])})
     pairs = pd.DataFrame([p for p in pairs if p is not None])
+    occ_table, occ_pairs, occ_source = prefrontal(occ_ext)
 
     verdict = verdicts(pairs[~pairs.comparison.str.startswith("config - ")], ["comparison", "a"])
     changed = verdict[verdict.changed]
@@ -146,7 +205,8 @@ def main() -> None:
     subj.to_csv(run_dir / "subjects.csv", index=False)
     pairs.to_csv(run_dir / "paired.csv", index=False)
     verdict.to_csv(run_dir / "verdicts.csv", index=False)
-    show = ["setting", "branches", "encoder", "n_seeds", "r_mean", "r_sd", "r_seed_sd", "r2_mean", "nrmse_mean",
+    occ_table.to_csv(run_dir / "occlusion_prefrontal.csv", index=False)
+    show = ["group", "setting", "branches", "encoder", "n_seeds", "r_mean", "r_sd", "r_seed_sd", "r2_mean", "nrmse_mean",
             "residual_r_matched_mean", "residual_r_matched_sd", "residual_r_specific_mean", "residual_r_specific_sd",
             "floor_r_mean", "headfloor_r_mean"]
     pv = pairs[pairs.comparison != "config - template_cue"]
@@ -168,11 +228,27 @@ def main() -> None:
           "matched > 0. residual_r_specific is not compared with the floors (window effect, note below).\n\n"
           + hf.round(4).to_markdown(index=False) +
           "\n\n## Versus template_cue and the head floor (r)\n\n" + fl.round(4).to_markdown(index=False) + "\n")
+    ext = cfg[cfg.group == "external"]
+    if len(ext):
+        md += ("\n## External encoder (LaBraM-Base)\n\nLabel (SSL-26): " + EXTERNAL_LABEL + ". SSL-33: frozen "
+               "pretrained and frozen random weights with 3 seeds, fine-tune pretrained with 1 seed, fine-tune random "
+               "weights not run (the fine-tune row is compared with our scratch fine-tune instead).\n\n"
+               + ext[show].round(4).to_markdown(index=False) + "\n\n"
+               + pairs[pairs.a.str.contains("external") & ~pairs.comparison.str.startswith("config - ")]
+               .round(4).to_markdown(index=False) + "\n")
+    if len(occ_table):
+        md += ("\n## Prefrontal occlusion drop (full - occluded)\n\nSubject drops averaged over seeds; Wilcoxon "
+               f"against 0. Our runs from {occ_source}. In the LaBraM fine-tune run the fold P2 encoder collapsed "
+               "(constant features), so all P2 drops are exactly 0.\n\n" + occ_table.round(4).to_markdown(index=False)
+               + ("\n\n" + occ_pairs.round(4).to_markdown(index=False) if len(occ_pairs) else "") + "\n")
     md += rrs_note()
     (run_dir / "summary.md").write_text(md, encoding="utf-8")
     (run_dir / "metrics.json").write_text(json.dumps({"configs": cfg.astype({"encoder": str}).to_dict(orient="records"),
                                                      "paired": pairs.to_dict(orient="records"),
                                                      "verdicts": verdict.to_dict(orient="records"),
+                                                     "occlusion_prefrontal": occ_table.to_dict(orient="records"),
+                                                     "occlusion_prefrontal_paired": occ_pairs.to_dict(orient="records"),
+                                                     "external_label": EXTERNAL_LABEL,
                                                      "matched_source": matched_source}, indent=2, default=float)
                                           + "\n", encoding="utf-8")
     pd.set_option("display.width", 250)
