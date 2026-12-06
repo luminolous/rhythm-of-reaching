@@ -1,0 +1,8 @@
+script: build_results_appendix
+sources:
+- output\proposed-model\summary\experiment1\20261206-151620\summary.md
+- output\proposed-model\summary\occlusion\20261127-095056\summary.md
+- output\proposed-model\summary\experiment2\20261127-095122\summary.md
+- output\proposed-model\summary\experiment3\20261206-152309\summary.md
+- output\proposed-model\summary\experiment4\20261206-151435\summary.md
+- output\proposed-model\summary\prior-work\20261206-152251\prior_work.md
