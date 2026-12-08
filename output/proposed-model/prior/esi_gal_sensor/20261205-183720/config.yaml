@@ -1,0 +1,36 @@
+paper: esi_gal_sensor
+cache_dir: dataset/cache/98f5fa6e66
+raw_dir: dataset/raw
+split_config: configs/splits/default.yaml
+folds: loso_all
+axis_variants:
+  lag50:
+    x:
+      window_ms: 400
+      lag_ms: 50
+      ref_window_ms: 450
+    y:
+      window_ms: 400
+      lag_ms: 50
+      ref_window_ms: 450
+    z:
+      window_ms: 450
+      lag_ms: 50
+      ref_window_ms: 450
+train_stride: 5
+seed: 1
+protocol_overrides: {}
+scoring:
+  seed: 0
+  n_permutations: 5
+smoke_settings:
+  n_folds: 2
+  train_subjects: 3
+  series:
+  - 1
+  - 2
+  trials_per_series: 10
+  protocol_overrides:
+    training:
+      max_epochs: 1
+smoke: false

@@ -1,0 +1,80 @@
+2026-12-05 18:37:20 INFO    eegtraj.utils.run: Run directory: output\proposed-model\prior\esi_gal_sensor\20261205-183720
+2026-12-05 18:37:21 INFO    eegtraj.prior.runner: paper esi_gal_sensor (eegtraj.prior.esi_gal_sensor), 12 folds, seed 1, smoke False
+2026-12-05 18:37:21 INFO    eegtraj.prior.runner: fit/predict config overrides: {}
+2026-12-05 18:39:01 INFO    eegtraj.prior.runner: P1: 9 series, 294 lifts preprocessed in 100 s
+2026-12-05 18:40:07 INFO    eegtraj.prior.runner: P2: 9 series, 294 lifts preprocessed in 66 s
+2026-12-05 18:41:14 INFO    eegtraj.prior.runner: P3: 9 series, 294 lifts preprocessed in 67 s
+2026-12-05 18:42:24 INFO    eegtraj.prior.runner: P4: 9 series, 294 lifts preprocessed in 70 s
+2026-12-05 18:43:42 INFO    eegtraj.prior.runner: P5: 9 series, 294 lifts preprocessed in 78 s
+2026-12-05 18:45:31 INFO    eegtraj.prior.runner: P6: 9 series, 294 lifts preprocessed in 109 s
+2026-12-05 18:47:05 INFO    eegtraj.prior.runner: P7: 9 series, 294 lifts preprocessed in 94 s
+2026-12-05 18:47:44 INFO    eegtraj.prior.runner: P8: 9 series, 294 lifts preprocessed in 39 s
+2026-12-05 18:49:07 INFO    eegtraj.prior.runner: P9: 9 series, 294 lifts preprocessed in 83 s
+2026-12-05 18:50:13 INFO    eegtraj.prior.runner: P10: 9 series, 294 lifts preprocessed in 66 s
+2026-12-05 18:52:37 INFO    eegtraj.prior.runner: P11: 9 series, 294 lifts preprocessed in 144 s
+2026-12-05 18:53:45 INFO    eegtraj.prior.runner: P12: 9 series, 294 lifts preprocessed in 68 s
+2026-12-05 18:53:45 INFO    eegtraj.prior.runner: variants {'lag50': [{'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450}, {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450}]}, axis choice {'lag50': [0, 0, 1]}, train_stride 5
+2026-12-05 18:53:53 INFO    eegtraj.prior.runner: lag50 variant {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450}: samples built in 8 s (last subject X (195612, 18, 40))
+2026-12-05 19:12:54 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P1 reegnet: fitted in 1136 s (train 342995, val 37411, test 141152 samples)
+2026-12-05 19:12:54 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P1 reegnet: 49 epochs, best epoch 44 (val MSE 0.03707), stopped by patience
+2026-12-05 19:27:50 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P2 reegnet: fitted in 889 s (train 333388, val 36503, test 193742 samples)
+2026-12-05 19:27:50 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P2 reegnet: 39 epochs, best epoch 34 (val MSE 0.03620), stopped by patience
+2026-12-05 19:40:13 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P3 reegnet: fitted in 737 s (train 343432, val 37518, test 138404 samples)
+2026-12-05 19:40:13 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P3 reegnet: 32 epochs, best epoch 27 (val MSE 0.03678), stopped by patience
+2026-12-05 19:51:06 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P4 reegnet: fitted in 647 s (train 340521, val 37188, test 154592 samples)
+2026-12-05 19:51:06 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P4 reegnet: 27 epochs, best epoch 22 (val MSE 0.03847), stopped by patience
+2026-12-05 20:09:01 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P5 reegnet: fitted in 1069 s (train 337972, val 36940, test 168561 samples)
+2026-12-05 20:09:01 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P5 reegnet: 40 epochs, best epoch 35 (val MSE 0.03677), stopped by patience
+2026-12-05 20:23:51 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P6 reegnet: fitted in 877 s (train 336983, val 36797, test 174268 samples)
+2026-12-05 20:23:51 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P6 reegnet: 32 epochs, best epoch 27 (val MSE 0.03597), stopped by patience
+2026-12-05 20:34:19 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P7 reegnet: fitted in 617 s (train 332112, val 36491, test 200093 samples)
+2026-12-05 20:34:19 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P7 reegnet: 23 epochs, best epoch 18 (val MSE 0.03741), stopped by patience
+2026-12-05 20:47:21 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P8 reegnet: fitted in 772 s (train 341303, val 37502, test 149077 samples)
+2026-12-05 20:47:21 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P8 reegnet: 28 epochs, best epoch 23 (val MSE 0.03695), stopped by patience
+2026-12-05 21:04:41 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P9 reegnet: fitted in 1031 s (train 337615, val 37199, test 169067 samples)
+2026-12-05 21:04:41 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P9 reegnet: 38 epochs, best epoch 33 (val MSE 0.03657), stopped by patience
+2026-12-05 21:22:00 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P10 reegnet: fitted in 1029 s (train 336576, val 37112, test 174736 samples)
+2026-12-05 21:22:00 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P10 reegnet: 37 epochs, best epoch 32 (val MSE 0.03698), stopped by patience
+2026-12-05 21:32:58 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P11 reegnet: fitted in 644 s (train 334927, val 36946, test 183801 samples)
+2026-12-05 21:32:58 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P11 reegnet: 23 epochs, best epoch 18 (val MSE 0.03631), stopped by patience
+2026-12-05 21:49:04 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P12 reegnet: fitted in 954 s (train 332711, val 36788, test 195612 samples)
+2026-12-05 21:49:04 INFO    eegtraj.prior.runner: lag50 {'window_ms': 400, 'lag_ms': 50, 'ref_window_ms': 450} loso_P12 reegnet: 35 epochs, best epoch 30 (val MSE 0.03635), stopped by patience
+2026-12-05 21:49:22 INFO    eegtraj.prior.runner: lag50 variant {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450}: samples built in 17 s (last subject X (195612, 18, 45))
+2026-12-05 22:08:07 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P1 reegnet: fitted in 1116 s (train 342995, val 37411, test 141152 samples)
+2026-12-05 22:08:07 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P1 reegnet: 39 epochs, best epoch 34 (val MSE 0.03694), stopped by patience
+2026-12-05 22:25:58 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P2 reegnet: fitted in 1058 s (train 333388, val 36503, test 193742 samples)
+2026-12-05 22:25:58 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P2 reegnet: 39 epochs, best epoch 34 (val MSE 0.03566), stopped by patience
+2026-12-05 22:41:38 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P3 reegnet: fitted in 928 s (train 343432, val 37518, test 138404 samples)
+2026-12-05 22:41:38 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P3 reegnet: 32 epochs, best epoch 27 (val MSE 0.03606), stopped by patience
+2026-12-05 23:04:00 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P4 reegnet: fitted in 1330 s (train 340521, val 37188, test 154592 samples)
+2026-12-05 23:04:00 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P4 reegnet: 48 epochs, best epoch 43 (val MSE 0.03730), stopped by patience
+2026-12-05 23:17:10 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P5 reegnet: fitted in 775 s (train 337972, val 36940, test 168561 samples)
+2026-12-05 23:17:10 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P5 reegnet: 28 epochs, best epoch 23 (val MSE 0.03674), stopped by patience
+2026-12-05 23:29:24 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P6 reegnet: fitted in 722 s (train 336983, val 36797, test 174268 samples)
+2026-12-05 23:29:24 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P6 reegnet: 26 epochs, best epoch 21 (val MSE 0.03628), stopped by patience
+2026-12-05 23:51:00 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P7 reegnet: fitted in 1283 s (train 332112, val 36491, test 200093 samples)
+2026-12-05 23:51:00 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P7 reegnet: 48 epochs, best epoch 43 (val MSE 0.03571), stopped by patience
+2026-12-06 00:00:56 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P8 reegnet: fitted in 588 s (train 341303, val 37502, test 149077 samples)
+2026-12-06 00:00:56 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P8 reegnet: 24 epochs, best epoch 19 (val MSE 0.03661), stopped by patience
+2026-12-06 00:28:06 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P9 reegnet: fitted in 1622 s (train 337615, val 37199, test 169067 samples)
+2026-12-06 00:28:06 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P9 reegnet: 69 epochs, best epoch 64 (val MSE 0.03633), stopped by patience
+2026-12-06 00:44:39 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P10 reegnet: fitted in 986 s (train 336576, val 37112, test 174736 samples)
+2026-12-06 00:44:39 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P10 reegnet: 42 epochs, best epoch 37 (val MSE 0.03654), stopped by patience
+2026-12-06 00:53:02 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P11 reegnet: fitted in 496 s (train 334927, val 36946, test 183801 samples)
+2026-12-06 00:53:02 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P11 reegnet: 21 epochs, best epoch 16 (val MSE 0.03588), stopped by patience
+2026-12-06 01:11:37 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P12 reegnet: fitted in 1106 s (train 332711, val 36788, test 195612 samples)
+2026-12-06 01:11:37 INFO    eegtraj.prior.runner: lag50 {'window_ms': 450, 'lag_ms': 50, 'ref_window_ms': 450} loso_P12 reegnet: 48 epochs, best epoch 43 (val MSE 0.03547), stopped by patience
+2026-12-06 01:11:43 INFO    eegtraj.prior.runner: lag50 reegnet P1: paper r_mean 0.548 | per-trial r 0.566, matched 0.034, rrs 0.025 | template_cue paper r_mean 0.626, per-trial r 0.635
+2026-12-06 01:11:52 INFO    eegtraj.prior.runner: lag50 reegnet P2: paper r_mean 0.387 | per-trial r 0.408, matched 0.050, rrs 0.013 | template_cue paper r_mean 0.457, per-trial r 0.495
+2026-12-06 01:11:57 INFO    eegtraj.prior.runner: lag50 reegnet P3: paper r_mean 0.436 | per-trial r 0.461, matched 0.014, rrs 0.012 | template_cue paper r_mean 0.623, per-trial r 0.632
+2026-12-06 01:12:04 INFO    eegtraj.prior.runner: lag50 reegnet P4: paper r_mean 0.533 | per-trial r 0.555, matched 0.047, rrs 0.018 | template_cue paper r_mean 0.639, per-trial r 0.647
+2026-12-06 01:12:11 INFO    eegtraj.prior.runner: lag50 reegnet P5: paper r_mean 0.492 | per-trial r 0.498, matched 0.112, rrs 0.110 | template_cue paper r_mean 0.821, per-trial r 0.846
+2026-12-06 01:12:18 INFO    eegtraj.prior.runner: lag50 reegnet P6: paper r_mean 0.493 | per-trial r 0.513, matched 0.103, rrs 0.099 | template_cue paper r_mean 0.809, per-trial r 0.831
+2026-12-06 01:12:25 INFO    eegtraj.prior.runner: lag50 reegnet P7: paper r_mean 0.566 | per-trial r 0.586, matched 0.125, rrs 0.092 | template_cue paper r_mean 0.399, per-trial r 0.474
+2026-12-06 01:12:32 INFO    eegtraj.prior.runner: lag50 reegnet P8: paper r_mean 0.406 | per-trial r 0.424, matched 0.029, rrs 0.030 | template_cue paper r_mean 0.736, per-trial r 0.751
+2026-12-06 01:12:39 INFO    eegtraj.prior.runner: lag50 reegnet P9: paper r_mean 0.578 | per-trial r 0.595, matched 0.114, rrs 0.123 | template_cue paper r_mean 0.770, per-trial r 0.788
+2026-12-06 01:12:45 INFO    eegtraj.prior.runner: lag50 reegnet P10: paper r_mean 0.483 | per-trial r 0.486, matched 0.094, rrs 0.093 | template_cue paper r_mean 0.787, per-trial r 0.805
+2026-12-06 01:12:53 INFO    eegtraj.prior.runner: lag50 reegnet P11: paper r_mean 0.304 | per-trial r 0.318, matched 0.011, rrs -0.031 | template_cue paper r_mean 0.750, per-trial r 0.769
+2026-12-06 01:13:00 INFO    eegtraj.prior.runner: lag50 reegnet P12: paper r_mean 0.493 | per-trial r 0.515, matched 0.068, rrs 0.014 | template_cue paper r_mean 0.735, per-trial r 0.745
+2026-12-06 01:13:00 INFO    eegtraj.prior.runner: AGGREGATE lag50 reegnet: paper r_mean 0.477 +- 0.081 | per-trial r 0.494, matched 0.067, rrs 0.050 (n 12)
+2026-12-06 01:13:00 INFO    eegtraj.prior.runner: AGGREGATE lag50 template_cue: paper r_mean 0.679 +- 0.136 | per-trial r 0.701, matched 0.000, rrs nan (n 12)

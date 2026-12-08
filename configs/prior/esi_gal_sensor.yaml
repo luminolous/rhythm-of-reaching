@@ -1,0 +1,26 @@
+# Prior-work run (Experiment 3b; scripts/run_prior.py). The module protocol is in src/eegtraj/prior/esi_gal_sensor.py.
+# protocol_overrides reach only the config passed to fit / predict; preprocess and make_samples always use PROTOCOL.
+paper: esi_gal_sensor
+cache_dir: dataset/cache/98f5fa6e66  # trials.csv: kinematic onset (D2) and events; raw EEG from dataset/raw
+raw_dir: dataset/raw
+split_config: configs/splits/default.yaml
+folds: loso_all  # 12 subjects as in the paper; Experiment 3b runs loso_all only for ESI-GAL (SSL-32)
+# Reported best configuration reproduced; window search not repeated (SSL-32): the paper's best window per axis
+# (Table V, lag 50 ms; chosen by the authors on their test results). One rEEGNet per window; x and y from 400 ms, z from 450 ms.
+axis_variants:
+  lag50:
+    x: {window_ms: 400, lag_ms: 50, ref_window_ms: 450}
+    y: {window_ms: 400, lag_ms: 50, ref_window_ms: 450}
+    z: {window_ms: 450, lag_ms: 50, ref_window_ms: 450}
+train_stride: 5  # training and validation samples every 50 ms; test samples all (stride not stated in paper; SSL-32)
+seed: 1
+protocol_overrides: {}  # empty = the module PROTOCOL as delivered (paper protocol)
+scoring:
+  seed: 0  # residual_r_other_trial / residual_r_matched pairing
+  n_permutations: 5
+smoke_settings:  # --smoke: real data, 2 folds, 3 training subjects, 2 series, 10 lifts per series
+  n_folds: 2
+  train_subjects: 3
+  series: [1, 2]
+  trials_per_series: 10
+  protocol_overrides: {training: {max_epochs: 1}}

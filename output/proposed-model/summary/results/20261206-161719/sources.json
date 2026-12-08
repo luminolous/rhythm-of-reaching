@@ -1,0 +1,26 @@
+[
+  {
+    "title": "A1. Experiment 1 (RQ1) and LaBraM rows",
+    "summary": "output/proposed-model/summary/experiment1/20261206-151620/summary.md"
+  },
+  {
+    "title": "A2. Experiment 1 neural-branch occlusion",
+    "summary": "output/proposed-model/summary/occlusion/20261127-095056/summary.md"
+  },
+  {
+    "title": "A3. Experiment 2 (RQ2)",
+    "summary": "output/proposed-model/summary/experiment2/20261127-095122/summary.md"
+  },
+  {
+    "title": "A4. Experiment 3 (RQ3)",
+    "summary": "output/proposed-model/summary/experiment3/20261206-152309/summary.md"
+  },
+  {
+    "title": "A5. Experiment 4 (RQ4)",
+    "summary": "output/proposed-model/summary/experiment4/20261206-151435/summary.md"
+  },
+  {
+    "title": "A6. Prior-work numbers (Job 4)",
+    "summary": "output/proposed-model/summary/prior-work/20261206-152251/prior_work.md"
+  }
+]
