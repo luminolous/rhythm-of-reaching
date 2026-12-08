@@ -1,0 +1,3 @@
+script: scripts/plot_readme_overview.py
+experiment1: output/proposed-model/summary/experiment1/20261206-151620/configs.csv
+experiment3: output/proposed-model/summary/experiment3/20261206-152309/main_table.csv
