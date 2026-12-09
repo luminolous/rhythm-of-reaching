@@ -207,7 +207,7 @@ For context, the EEG-only baselines of the first project stage (0.5 s history, n
 
 ## Demo app
 
-An interactive app that replays decoded trajectories is in development in a separate repository: [luminolous/DEMO-APP-REPO](https://github.com/luminolous/DEMO-APP-REPO).
+An interactive app that replays decoded trajectories is in development in a separate repository: [WayanRadit29/eeg-trajectory-demo](https://github.com/WayanRadit29/eeg-trajectory-demo).
 
 <!--
   DEMO VIDEO. GitHub plays an .mp4 in a README only from an uploaded attachment URL:
