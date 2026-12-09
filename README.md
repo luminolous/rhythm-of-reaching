@@ -22,7 +22,7 @@
 <a href="#reproducing"><b>Reproducing</b></a> ·
 <a href="#limitations"><b>Limitations</b></a> ·
 <a href="docs/contributors.md"><b>Contributors</b></a> ·
-<a href="https://github.com/luminolous/DEMO-APP-REPO"><b>Demo app repo</b></a> ·
+<a href="https://github.com/WayanRadit29/eeg-trajectory-demo"><b>Demo app repo</b></a> ·
 <a href="https://github.com/luminolous/physio-ssl-trajectory/issues"><b>Report an issue</b></a>
 </p>
 
